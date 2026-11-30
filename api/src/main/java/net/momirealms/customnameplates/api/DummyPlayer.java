@@ -1,6 +1,7 @@
 package net.momirealms.customnameplates.api;
 
 import net.momirealms.customnameplates.api.util.Vector3;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Set;
 import java.util.UUID;
@@ -95,6 +96,11 @@ public class DummyPlayer extends AbstractCNPlayer<Object> {
     @Override
     public Object player() {
         return this.target.player();
+    }
+
+    @Override
+    public @Nullable String locale() {
+        return this.target.locale();
     }
 
     @Override

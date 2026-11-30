@@ -78,6 +78,8 @@ other-settings:
   catch-other-plugin-actionbar: true  # Capture actionbars from other plugins
   other-actionbar-max-length: 1024    # Ignore external actionbars with MiniMessage length >= this value (0 or negative = unlimited)
   other-actionbar-stay-time: 3000     # How long does other actionsbars stay (ms)
+  translate-other-actionbar: true     # Translate vanilla texts (item names...) in other actionbars into each player's client language, so their width is measured correctly
+  download-vanilla-languages: true    # Download the vanilla language files players use from Mojang into the languages folder
   display-system-actionbar: true      # Should the plugin display system actionbar and temporarily hide the custom actionbar?
   hide-team-names: true               # Hide the team name sent by other plugins or vanilla team system
   unsafe-chat-event: false            # Listen for canceled(unsafe) chat events from unknown plugins

@@ -203,6 +203,16 @@ public class AdventureHelper {
     }
 
     /**
+     * Converts a Component to a MiniMessage string, the same way captured components are converted.
+     *
+     * @param component the component
+     * @return the MiniMessage string representation
+     */
+    public static String componentToMiniMessage(Component component) {
+        return getInstance().miniMessageStrict.serialize(component);
+    }
+
+    /**
      * Retrieves the MiniMessage instance.
      *
      * @return the MiniMessage instance
