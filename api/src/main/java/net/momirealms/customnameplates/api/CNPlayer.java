@@ -63,6 +63,13 @@ public interface CNPlayer {
     Object player();
 
     /**
+     * Returns the language code of the player's client, such as "en_us".
+     *
+     * @return the language code, or null if unknown
+     */
+    @Nullable String locale();
+
+    /**
      * Returns the channel of the player
      *
      * @return the channel

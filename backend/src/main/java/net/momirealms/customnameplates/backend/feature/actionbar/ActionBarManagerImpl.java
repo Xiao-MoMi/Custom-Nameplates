@@ -43,6 +43,7 @@ public class ActionBarManagerImpl implements ActionBarManager, JoinQuitListener 
     private final LinkedHashMap<String, ActionBarConfig> configs = new LinkedHashMap<>();
     private final ConcurrentHashMap<UUID, ActionBarSender> senders = new ConcurrentHashMap<>();
     private ActionBarConfig[] configArray = new ActionBarConfig[0];
+    private volatile @Nullable VanillaTranslations vanillaTranslations;
 
     public ActionBarManagerImpl(CustomNameplates plugin) {
         this.plugin = plugin;
@@ -54,6 +55,11 @@ public class ActionBarManagerImpl implements ActionBarManager, JoinQuitListener 
         if (!ConfigManager.actionbarModule()) return;
         this.loadConfig();
         this.resetArray();
+        if (ConfigManager.catchOtherActionBar() && ConfigManager.translateOtherActionBar()) {
+            VanillaTranslations translations = new VanillaTranslations(plugin);
+            translations.load();
+            this.vanillaTranslations = translations;
+        }
         for (CNPlayer online : plugin.getOnlinePlayers()) {
             onPlayerJoin(online);
         }
@@ -67,6 +73,11 @@ public class ActionBarManagerImpl implements ActionBarManager, JoinQuitListener 
         this.senders.clear();
         this.configs.clear();
         this.resetArray();
+        VanillaTranslations translations = this.vanillaTranslations;
+        this.vanillaTranslations = null;
+        if (translations != null) {
+            translations.unload();
+        }
     }
 
     @Override
@@ -102,6 +113,10 @@ public class ActionBarManagerImpl implements ActionBarManager, JoinQuitListener 
         if (sender != null) {
             int maxLength = ConfigManager.otherActionBarMaxLength();
             if (maxLength > 0 && miniMessage.length() >= maxLength) return;
+            VanillaTranslations translations = this.vanillaTranslations;
+            if (translations != null) {
+                miniMessage = translations.translate(miniMessage, player.locale());
+            }
             sender.externalActionBar(miniMessage);
         }
     }
@@ -127,6 +142,10 @@ public class ActionBarManagerImpl implements ActionBarManager, JoinQuitListener 
     @Override
     public void onPlayerJoin(CNPlayer player) {
         if (!ConfigManager.actionbarModule()) return;
+        VanillaTranslations translations = this.vanillaTranslations;
+        if (translations != null) {
+            translations.preload(player.locale());
+        }
         Runnable r = () -> {
             if (!player.isOnline()) return;
             ActionBarSender sender = new ActionBarSender(this, player);

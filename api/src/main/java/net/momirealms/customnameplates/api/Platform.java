@@ -24,7 +24,9 @@ import net.momirealms.customnameplates.api.placeholder.Placeholder;
 import net.momirealms.customnameplates.api.util.Alignment;
 import net.momirealms.customnameplates.api.util.Billboard;
 import net.momirealms.customnameplates.api.util.Vector3;
+import org.jetbrains.annotations.Nullable;
 
+import java.io.InputStream;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -229,4 +231,12 @@ public interface Platform {
      * @return the biome key
      */
     String getBiome(String world, int x, int y, int z);
+
+    /**
+     * Opens a resource bundled with the server software, such as "assets/minecraft/lang/en_us.json".
+     *
+     * @param path the resource path
+     * @return the resource stream, or null if the server has no such resource
+     */
+    @Nullable InputStream getServerResource(String path);
 }

@@ -29,6 +29,7 @@ import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 import java.util.Set;
@@ -60,6 +61,13 @@ public class BukkitCNPlayer extends AbstractCNPlayer<Player> {
     @Override
     public Player player() {
         return super.player;
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public @Nullable String locale() {
+        Player player = super.player;
+        return player == null ? null : player.getLocale();
     }
 
     @Override

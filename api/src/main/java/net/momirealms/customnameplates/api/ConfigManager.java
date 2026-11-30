@@ -168,6 +168,16 @@ public abstract class ConfigManager implements ConfigLoader, Reloadable {
     protected int otherActionBarMaxLength = 1024;
 
     /**
+     * Flag to translate vanilla texts in other action bars into each player's client language.
+     */
+    protected boolean translateOtherActionBar;
+
+    /**
+     * Flag to download missing vanilla language files from Mojang.
+     */
+    protected boolean downloadVanillaLanguages;
+
+    /**
      * The namespace used for resource identification.
      */
     protected String namespace;
@@ -489,6 +499,8 @@ public abstract class ConfigManager implements ConfigLoader, Reloadable {
         catchOtherActionBar = config.getBoolean("other-settings.catch-other-plugin-actionbar", true);
         otherActionBarStayTime = config.getInt("other-settings.other-actionbar-stay-time", 3000);
         otherActionBarMaxLength = config.getInt("other-settings.other-actionbar-max-length", 1024);
+        translateOtherActionBar = config.getBoolean("other-settings.translate-other-actionbar", true);
+        downloadVanillaLanguages = config.getBoolean("other-settings.download-vanilla-languages", true);
         displaySystemChat = config.getBoolean("other-settings.display-system-actionbar", true);
         hideTeamNames = config.getBoolean("other-settings.hide-team-names", true);
         stripChatColorTags = config.getBoolean("other-settings.strip-chat-color-tags", false);
@@ -833,6 +845,22 @@ public abstract class ConfigManager implements ConfigLoader, Reloadable {
      */
     public static int otherActionBarMaxLength() {
         return instance.otherActionBarMaxLength;
+    }
+
+    /**
+     * Retrieves whether vanilla texts in other action bars should be translated into each player's client language.
+     * @return true if they are translated; false otherwise.
+     */
+    public static boolean translateOtherActionBar() {
+        return instance.translateOtherActionBar;
+    }
+
+    /**
+     * Retrieves whether missing vanilla language files should be downloaded from Mojang.
+     * @return true if they are downloaded; false otherwise.
+     */
+    public static boolean downloadVanillaLanguages() {
+        return instance.downloadVanillaLanguages;
     }
 
     /**
