@@ -115,7 +115,6 @@ public class BukkitCustomNameplates extends CustomNameplates implements Listener
     public void load() {
         this.dependencyManager.loadDependencies(
                 List.of(
-                        Dependency.BOOSTED_YAML,
                         Dependency.BSTATS_BASE, Dependency.BSTATS_BUKKIT,
                         Dependency.CAFFEINE,
                         Dependency.GEANTY_REF,

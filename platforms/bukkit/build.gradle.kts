@@ -3,7 +3,7 @@ import org.gradle.kotlin.dsl.register
 import xyz.jpenilla.runpaper.task.RunServer
 
 plugins {
-    id("xyz.jpenilla.run-paper") version "3.0.2"
+    id("xyz.jpenilla.run-paper") version "3.1.0"
 }
 
 repositories {
@@ -26,10 +26,10 @@ dependencies {
     compileOnly("dev.folia:folia-api:${rootProject.properties["paper_version"]}-R0.1-SNAPSHOT")
     compileOnly("me.clip:placeholderapi:${rootProject.properties["placeholder_api_version"]}")
     compileOnly("com.mojang:datafixerupper:10.0.21")
-    compileOnly("com.mojang:brigadier:1.3.10")
+    compileOnly("com.mojang:brigadier:${rootProject.properties["mojang_brigadier_version"]}")
 
     // YAML
-    compileOnly("dev.dejvokep:boosted-yaml:${rootProject.properties["boosted_yaml_version"]}")
+    compileOnly(files(rootProject.file("api/libs/boosted-yaml-${rootProject.properties["boosted_yaml_version"]}.jar")))
 
     // Adventure
     implementation("net.kyori:adventure-api:${rootProject.properties["adventure_bundle_version"]}")
@@ -41,10 +41,10 @@ dependencies {
     implementation("net.kyori:adventure-text-serializer-legacy:${project.properties["adventure_bundle_version"]}")
 
     implementation("net.momirealms:sparrow-reflection:0.34")
-    implementation("net.momirealms:sparrow-nbt:0.22")
-    implementation("net.momirealms:sparrow-nbt-codec:0.22")
-    implementation("net.momirealms:sparrow-nbt-legacy-codec:0.22")
-    implementation("net.momirealms:sparrow-nbt-parser:0.22")
+    implementation("net.momirealms:sparrow-nbt:0.26")
+    implementation("net.momirealms:sparrow-nbt-codec:0.26")
+    implementation("net.momirealms:sparrow-nbt-legacy-codec:0.26")
+    implementation("net.momirealms:sparrow-nbt-parser:0.26")
 
     // BStats
     compileOnly("org.bstats:bstats-bukkit:${rootProject.properties["bstats_version"]}")

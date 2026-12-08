@@ -5,7 +5,7 @@ include(":platforms:bukkit")
 include(":platforms:bukkit:compatibility")
 pluginManagement {
     plugins {
-        kotlin("jvm") version "2.1.20"
+        kotlin("jvm") version "2.5.0"
     }
     repositories {
         gradlePluginPortal()

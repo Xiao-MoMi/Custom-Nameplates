@@ -5,7 +5,7 @@ repositories {
 dependencies {
     compileOnly(project(":api"))
     // YAML
-    compileOnly("dev.dejvokep:boosted-yaml:${rootProject.properties["boosted_yaml_version"]}")
+    compileOnly(files(rootProject.file("api/libs/boosted-yaml-${rootProject.properties["boosted_yaml_version"]}.jar")))
     // Adventure
     compileOnly("net.kyori:adventure-api:${rootProject.properties["adventure_bundle_version"]}")
     compileOnly("net.kyori:adventure-text-minimessage:${rootProject.properties["adventure_bundle_version"]}")
