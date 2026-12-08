@@ -61,7 +61,9 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Nullable;
 
+import java.io.InputStream;
 import java.lang.reflect.InvocationTargetException;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -758,6 +760,12 @@ public class BukkitPlatform implements Platform {
     public String getBiome(String world, int x, int y, int z) {
         Location location = new Location(Bukkit.getWorld(world), x, y, z);
         return BiomeUtils.getBiome(location);
+    }
+
+    @Override
+    public @Nullable InputStream getServerResource(String path) {
+        // The plugin class loader only sees the plugin jar, the server class loader also sees the game assets
+        return Bukkit.getServer().getClass().getClassLoader().getResourceAsStream(path);
     }
 
     @Override
