@@ -17,6 +17,8 @@
 
 package net.momirealms.customnameplates.api;
 
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.Caffeine;
 import io.netty.channel.Channel;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
@@ -37,6 +39,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArraySet;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
@@ -44,6 +47,10 @@ import java.util.concurrent.locks.ReentrantReadWriteLock;
  * Player instance adapted by CustomNameplates
  */
 public abstract class AbstractCNPlayer<P> implements CNPlayer {
+    private static final Cache<String, Boolean> RECENT_REQUIREMENT_WARNINGS = Caffeine.newBuilder()
+            .expireAfterWrite(1, TimeUnit.MINUTES)
+            .build();
+
     /**
      * The CustomNameplates plugin
      */
@@ -443,12 +450,7 @@ public abstract class AbstractCNPlayer<P> implements CNPlayer {
                         return false;
                     }
                 } else {
-                    boolean satisfied;
-                    try {
-                        satisfied = requirement.isSatisfied(this, this);
-                    } catch (Exception e) {
-                        satisfied = false;
-                    }
+                    boolean satisfied = evaluateRequirement(requirement, this);
                     data.updateTicks(false);
                     data.data(satisfied);
                     if (!satisfied) {
@@ -456,12 +458,7 @@ public abstract class AbstractCNPlayer<P> implements CNPlayer {
                     }
                 }
             } else {
-                boolean satisfied;
-                try {
-                    satisfied = requirement.isSatisfied(this, this);
-                } catch (Exception e) {
-                    satisfied = false;
-                }
+                boolean satisfied = evaluateRequirement(requirement, this);
                 data = new TimeStampData<>(satisfied, currentTicks, true);
                 cachedRequirements.put(requirement.countId(), data);
                 if (!satisfied) {
@@ -484,12 +481,7 @@ public abstract class AbstractCNPlayer<P> implements CNPlayer {
                         return false;
                     }
                 } else {
-                    boolean satisfied;
-                    try {
-                        satisfied = requirement.isSatisfied(this, another);
-                    } catch (Exception e) {
-                        satisfied = false;
-                    }
+                    boolean satisfied = evaluateRequirement(requirement, another);
                     data.updateTicks(false);
                     data.data(satisfied);
                     if (!satisfied) {
@@ -497,12 +489,7 @@ public abstract class AbstractCNPlayer<P> implements CNPlayer {
                     }
                 }
             } else {
-                boolean satisfied;
-                try {
-                    satisfied = requirement.isSatisfied(this, another);
-                } catch (Exception e) {
-                    satisfied = false;
-                }
+                boolean satisfied = evaluateRequirement(requirement, another);
                 data = new TimeStampData<>(satisfied, currentTicks, true);
                 innerMap.put(another, data);
                 if (!satisfied) {
@@ -511,6 +498,19 @@ public abstract class AbstractCNPlayer<P> implements CNPlayer {
             }
         }
         return true;
+    }
+
+    private boolean evaluateRequirement(Requirement requirement, CNPlayer another) {
+        try {
+            return requirement.isSatisfied(this, another);
+        } catch (Exception e) {
+            String type = requirement.type();
+            if (RECENT_REQUIREMENT_WARNINGS.asMap().putIfAbsent(type, true) == null) {
+                String participants = another == this ? name() : name() + " and " + (another == null ? "<none>" : another.name());
+                plugin.getPluginLogger().warn("Failed to evaluate requirement '" + type + "' for " + participants + ". Treating it as unmet. Further warnings for this type are suppressed for 60 seconds.", e);
+            }
+            return false;
+        }
     }
 
     @Override

@@ -80,7 +80,14 @@ public abstract class AbstractJavaScheduler<T> implements SchedulerAdapter<T> {
 
     @Override
     public SchedulerTask asyncRepeating(Runnable task, long delay, long interval, TimeUnit unit) {
-        ScheduledFuture<?> future = this.scheduler.scheduleAtFixedRate(() -> this.worker.execute(task), delay, interval, unit);
+        ScheduledFuture<?> future = this.scheduler.scheduleAtFixedRate(() -> {
+            try {
+                this.worker.execute(task);
+            } catch (RuntimeException | Error e) {
+                plugin.getPluginLogger().severe("Failed to dispatch repeating task " + task.getClass().getName() + ". No further executions will be scheduled.", e);
+                throw e;
+            }
+        }, delay, interval, unit);
         return new AsyncTask(future);
     }
 
